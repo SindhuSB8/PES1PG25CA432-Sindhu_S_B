@@ -1,16 +1,15 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
-function LoginContent() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -18,7 +17,6 @@ function LoginContent() {
     event: React.FormEvent<HTMLFormElement>
   ) {
     event.preventDefault();
-
     setError("");
     setLoading(true);
 
@@ -28,10 +26,7 @@ function LoginContent() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          email,
-          password,
-        }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
@@ -41,13 +36,12 @@ function LoginContent() {
         return;
       }
 
-      // Redirect according to user role
       if (data.user.role === "employer") {
         router.push("/employer/applications");
       } else {
         router.push("/jobs");
       }
-    } catch (error) {
+    } catch {
       setError("Unable to connect to server.");
     } finally {
       setLoading(false);
@@ -76,7 +70,6 @@ function LoginContent() {
         <form onSubmit={handleLogin}>
           <div className="auth-form-group">
             <label>Email Address</label>
-
             <input
               type="email"
               placeholder="Enter your email"
@@ -88,7 +81,6 @@ function LoginContent() {
 
           <div className="auth-form-group">
             <label>Password</label>
-
             <input
               type="password"
               placeholder="Enter your password"
@@ -99,9 +91,7 @@ function LoginContent() {
           </div>
 
           {error && (
-            <div className="auth-error">
-              {error}
-            </div>
+            <div className="auth-error">{error}</div>
           )}
 
           <button
@@ -124,8 +114,8 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div>Loading login...</div>}>
-      <LoginContent />
+    <Suspense fallback={<div className="auth-page">Loading...</div>}>
+      <LoginForm />
     </Suspense>
   );
 }
