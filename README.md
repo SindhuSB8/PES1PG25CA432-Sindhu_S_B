@@ -55,7 +55,3 @@ npm run lint
 ## Resume files
 Resumes are stored locally under `uploads/resumes/`. This directory is excluded from the source ZIP so personal documents are not included. Create it as needed; the upload API creates it automatically. Do not use local file storage for production deployments with ephemeral server filesystems.
 
-## Notes
-- The homepage currently includes sample/demo job cards; `/jobs` reads live jobs from PostgreSQL.
-- Legacy jobs without an `employer_id` are visible in the public job listing but are not associated with an employer dashboard.
-- This is an academic demo. For production, add CSRF protection, rate limiting, email verification, and managed file storage.
