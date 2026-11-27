@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -56,13 +56,11 @@ export default function LoginPage() {
 
   return (
     <main className="auth-page">
-
       <Link href="/" className="auth-logo">
         Job<span>Connect</span>
       </Link>
 
       <div className="auth-card">
-
         <h1>Welcome Back</h1>
 
         <p className="auth-subtitle">
@@ -76,7 +74,6 @@ export default function LoginPage() {
         )}
 
         <form onSubmit={handleLogin}>
-
           <div className="auth-form-group">
             <label>Email Address</label>
 
@@ -114,15 +111,21 @@ export default function LoginPage() {
           >
             {loading ? "Logging In..." : "Login"}
           </button>
-
         </form>
 
         <p className="auth-footer">
           Don't have an account?{" "}
           <Link href="/register">Register</Link>
         </p>
-
       </div>
     </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div>Loading login...</div>}>
+      <LoginContent />
+    </Suspense>
   );
 }
